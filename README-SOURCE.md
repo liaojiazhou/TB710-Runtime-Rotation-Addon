@@ -1,22 +1,22 @@
-# TB710 Runtime Rotation Add-on — Source
+# TB710 运行时旋转插件 — 源码说明
 
-Source for the LSPosed add-on reported working on TB710FU OriginOS 7. This repository source is offered so the original AIO author can review and integrate it; the author's public repository currently contains only release metadata, not source code.
+这是已在 TB710FU OriginOS 7 真机实测可用的 LSPosed 独立插件源码。提供本仓库是为了方便原 AIO 作者审查并集成；原作者公开仓库目前只有发布说明与更新信息，没有源码。
 
-## What it does
+## 干嘛用的
 
-For package names listed in the existing AIO setting `Settings.Global.tb710_force_landscape_pkgs`, this add-on overrides the AIO's system_server orientation results to `SCREEN_ORIENTATION_FULL_USER` and removes its fixed landscape configuration hint. The original AIO's Force-Landscape picker therefore remains the app selector, while Android's user/sensor orientation policy can change portrait/landscape without the add-on force-stopping or relaunching the app.
+对于原 AIO 设置键 `Settings.Global.tb710_force_landscape_pkgs` 中列出的包名，本插件把 AIO 在系统服务进程（`system_server`）中的方向结果覆盖为跟随用户/传感器（`SCREEN_ORIENTATION_FULL_USER`），并去掉固定横屏的配置提示。这样原 AIO 的「强制横屏」继续负责选应用，安卓自身的用户/传感器方向策略则可以在不杀进程、不重开应用的情况下横竖切换。
 
-## Files
+## 文件说明
 
-- `src/dev/tb710/runtime/RotationHook.java` — implementation
-- `xposed_init` — legacy LSPosed entry point
-- `AndroidManifest.xml` and `res/values/strings.xml` — module metadata/display name
-- `README-PR.md` — upstream integration and compatibility notes
-- `README-TEST.md` — device setup, test steps and system_server recovery warning
-- `compile-only-stubs/` — minimal Xposed signatures used only for local compilation; **do not package these classes in the APK**. LSPosed supplies real Xposed classes at runtime.
+- `src/dev/tb710/runtime/RotationHook.java` — 实现代码
+- `xposed_init` — 旧版 LSPosed 入口
+- `AndroidManifest.xml`、`res/values/strings.xml` — 模块信息与显示名称
+- `README-PR.md` — 给原作者的集成与兼容说明
+- `README-TEST.md` — 设备设置、测试步骤与系统服务恢复警告
+- `compile-only-stubs/` — 仅本地编译用的最小 Xposed 签名桩；**严禁打进 APK**，运行时由 LSPosed 提供真实类。
 
-## Integration notes
+## 集成要点
 
-Keep the original `ForceLandAndRotationHook` and AIO package selector. Add this entry point and preserve a higher-priority callback so it runs after the AIO's default-priority `afterHookedMethod` callbacks. Keep camera, game, split-screen and other existing safety exclusions. Re-test against each new AIO/System release; this code depends on the current `ActivityRecord` method names and `tb710_force_landscape_pkgs` setting key.
+保留原 AIO 的 `ForceLandAndRotationHook` 和选应用功能，新增本入口，并保持更高优先级的回调，使其排在 AIO 默认优先级回调之后执行。保留相机、游戏、分屏等原有安全排除。每次 AIO/系统更新后都要重新测试；本代码依赖当前的 `ActivityRecord` 方法名和 `tb710_force_landscape_pkgs` 设置键。
 
-The user reports successful live horizontal↔portrait switching on their device with the built add-on. This is not an automated regression test for other apps/devices/builds. Activity configuration recreation may still happen normally, so app page state and media continuity depend on that app.
+用户已报告真机上应用不退出即可横竖双向切换。这不等于对其他应用/设备/版本做过自动化回归测试。页面配置重建仍可能正常发生，页面状态与播放连续性取决于应用本身。

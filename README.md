@@ -1,4 +1,4 @@
-# TB710 Runtime Rotation Add-on
+# TB710 运行时旋转插件
 
 联想小新平板 Pro GT（TB710FU）OriginOS 7 上，配合原 AIO 模块「强制横屏」使用的 LSPosed 独立插件。包名 `dev.tb710.runtime.rotation`，已在 TB710FU 真机实测：被选中的 App 运行时可随设备方向横竖实时切换，不用杀进程重开。
 
@@ -24,8 +24,8 @@
 - 读取 AIO 已有的设置键 `Settings.Global.tb710_force_landscape_pkgs` 判断选中包名。
 - 在 `system_server`（`android` 进程）以优先级 10000 hook `ActivityRecord` 三个方法，排在 AIO 默认优先级回调之后覆盖结果：
   - `getOrientation` / `getRequestedOrientation` → 返回 `SCREEN_ORIENTATION_FULL_USER`（13）
-  - `getRequestedConfigurationOrientation` → 返回 `0`（undefined，不固定配置方向）
-- 不杀进程、不重启 App；方向由 Android 的 user/sensor 策略决定。Activity 配置重建仍可能正常发生，页面状态/媒体连续性取决于 App 本身。
+  - `getRequestedConfigurationOrientation` → 返回 `0`（未定义，不固定配置方向）
+- 不杀进程、不重启 App；方向由 Android 的 用户/传感器策略决定。Activity 配置重建仍可能正常发生，页面状态/媒体连续性取决于 App 本身。
 - 安全排除：分屏/PiP、系统包（`android`、`com.android.*`、`com.vivo.*`、`com.tb710.*`）、相机/扫码页面不改方向。框架类或字段对不上时保持原行为。
 
 ## 使用
@@ -43,7 +43,7 @@
 ## 构建说明
 
 - 源码：`src/dev/tb710/runtime/RotationHook.java`
-- 入口：`xposed_init`（legacy LSPosed 入口）
+- 入口：`xposed_init`（旧版 LSPosed 入口）
 - 元数据：`AndroidManifest.xml`、`res/values/strings.xml`
 - `compile-only-stubs/` 只是本地编译用的 Xposed 签名桩，**严禁打进 APK**，运行时由 LSPosed 提供真实类。
 - 用 Android SDK 的 `javac`/`d8`/`aapt2` 或等价 Gradle 工程编译打包签名即可；本仓库为源码维护用，不含原作者 AIO 的 APK/ZIP。
@@ -55,7 +55,7 @@
 - 原作者仓库：[NandaNg314/TB710FU-OOS7-AllInOne](https://github.com/NandaNg314/TB710FU-OOS7-AllInOne)（公开仓库目前只有发布说明与更新信息，无源码）
 - 依赖的原模块：`TB710FU OriginOS7 AllInOne v3.0.4`，包名 `com.tb710.aiofix`，其中的「强制横屏」选 App 功能与设置键 `tb710_force_landscape_pkgs` 均为原作者实现
 - 本插件是独立的 LSPosed 插件（包名 `dev.tb710.runtime.rotation`），不是原作者 AIO 的源码，也没有修改/重签原作者 APK；原 AIO 继续负责选 App 与全屏处理，本插件只补运行时横竖切换
-- 感谢原作者为 TB710FU OriginOS 7 移植与适配所做的工作。如原作者后续开源或愿意合并，本插件的 hook 思路可直接并入 AIO
+- 感谢原作者为 TB710FU OriginOS 7 移植与适配所做的工作。如原作者后续开源或愿意合并，本插件的 Hook 思路可直接并入 AIO
 
 ## 相关文档
 

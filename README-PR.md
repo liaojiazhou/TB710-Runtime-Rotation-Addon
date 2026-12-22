@@ -1,20 +1,20 @@
-# TB710 runtime rotation Hook — source handoff
+# TB710 运行时旋转 Hook — 源码交接说明
 
-This source corresponds to the experimental add-on that the user reports working on TB710FU OriginOS 7. It is independent of the author's signed AIO APK and cooperates through the existing `Settings.Global.tb710_force_landscape_pkgs` setting.
+本源码对应用户已在 TB710FU OriginOS 7 真机实测可用的实验插件。它独立于原作者签名的 AIO APK，通过已有的 `Settings.Global.tb710_force_landscape_pkgs` 设置键配合工作。
 
-## Integration points
+## 集成要点
 
-- Source: `src/dev/tb710/runtime/RotationHook.java`
-- Xposed legacy entry: `xposed_init`
-- Package metadata: `AndroidManifest.xml`, `res/values/strings.xml`
-- In the current standalone build, use an Xposed API 82-compatible compile-only API and Android API 23+ compile stubs. The compile-only Xposed stubs are intentionally not included in the runtime DEX; LSPosed provides those APIs.
-- For direct integration into AIO source, retain AIO's existing `ForceLandAndRotationHook` and add this class as an additional `xposed_init` entry. Keep the AIO force-landscape list as the app selector. The add-on runs later at high callback priority and overrides selected apps' orientation query results with `SCREEN_ORIENTATION_FULL_USER`, plus removes AIO's fixed landscape configuration result.
-- The additive feature should have an opt-out or guard if upstream changes its orientation behavior; retain the AIO camera, game and multiwindow exclusions. Re-test on each AIO/System update.
+- 源码：`src/dev/tb710/runtime/RotationHook.java`
+- Xposed 旧版入口：`xposed_init`
+- 包信息：`AndroidManifest.xml`、`res/values/strings.xml`
+- 独立构建时使用兼容 Xposed API 82 的仅编译接口和 Android API 23+ 编译桩。仅编译用的 Xposed 桩不会进入运行时 DEX；LSPosed 会提供这些接口。
+- 若直接集成进 AIO 源码，保留 AIO 原有的 `ForceLandAndRotationHook`，把本类作为额外 `xposed_init` 入口加入。继续用 AIO 的强制横屏名单选应用。本插件以高优先级后执行，把选中应用的方向查询结果覆盖为跟随用户/传感器（`SCREEN_ORIENTATION_FULL_USER`），并去掉 AIO 固定横屏的配置结果。
+- 若上游改变方向行为，应给这个附加功能留开关或保护；保留 AIO 的相机、游戏、多窗口排除。每次 AIO/系统更新后重新测试。
 
-## User observed test
+## 用户真机实测
 
-The user reported that the independent add-on supports switching both ways while the app stays open on their TB710FU. This is a user-reported device test, not an automated test. Normal Activity configuration recreation can occur; apps decide whether to preserve page state/playback.
+用户报告独立插件在 TB710FU 上应用保持打开即可双向横竖切换。这是用户真机实测，不是自动化测试。页面配置重建可能正常发生；是否保留页面状态/播放进度由应用决定。
 
-## Upstream repository finding
+## 原作者仓库情况
 
-The public repository discovered for the author currently contains only `README.md`, `changelog.md`, and `update.json` (no module source or Gradle project). The source here can be offered to the author, but a source-level PR cannot be made against that metadata-only repository unless the author publishes the actual project or accepts an externally prepared patch.
+原作者公开仓库目前只有 `README.md`、`changelog.md`、`update.json`（没有模块源码或 Gradle 工程）。本源码可提供给原作者，但在原作者公开实际工程或接受外部补丁前，无法对那个只有发布信息的仓库提源码级 PR。
