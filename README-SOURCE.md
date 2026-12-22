@@ -8,7 +8,7 @@
 
 ## 文件说明
 
-- `src/dev/tb710/runtime/RotationHook.java` — 实现代码
+- `src/io/github/liaojiazhou/tb710rotation/RotationHook.java` — 实现代码
 - `xposed_init` — 旧版 LSPosed 入口
 - `AndroidManifest.xml`、`res/values/strings.xml` — 模块信息与显示名称
 - `README-PR.md` — 给原作者的集成与兼容说明

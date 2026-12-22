@@ -4,7 +4,7 @@
 
 ## 集成要点
 
-- 源码：`src/dev/tb710/runtime/RotationHook.java`
+- 源码：`src/io/github/liaojiazhou/tb710rotation/RotationHook.java`
 - Xposed 旧版入口：`xposed_init`
 - 包信息：`AndroidManifest.xml`、`res/values/strings.xml`
 - 独立构建时使用兼容 Xposed API 82 的仅编译接口和 Android API 23+ 编译桩。仅编译用的 Xposed 桩不会进入运行时 DEX；LSPosed 会提供这些接口。

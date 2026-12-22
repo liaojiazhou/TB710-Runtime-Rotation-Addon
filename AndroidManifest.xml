@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="dev.tb710.runtime.rotation"
-    android:versionCode="1"
-    android:versionName="0.1.0-experimental">
+    package="io.github.liaojiazhou.tb710rotation"
+    android:versionCode="3"
+    android:versionName="0.1.2">
     <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="28" />
     <application android:label="@string/app_name" android:hasCode="true">
         <meta-data android:name="xposedmodule" android:value="true" />
