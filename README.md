@@ -48,6 +48,15 @@
 - `compile-only-stubs/` 只是本地编译用的 Xposed 签名桩，**严禁打进 APK**，运行时由 LSPosed 提供真实类。
 - 用 Android SDK 的 `javac`/`d8`/`aapt2` 或等价 Gradle 工程编译打包签名即可；本仓库为源码维护用，不含原作者 AIO 的 APK/ZIP。
 
+## 基于原作者
+
+本插件基于原作者 **NandaNg314** 的 AIO 模块开发，离不开他的工作：
+
+- 原作者仓库：[NandaNg314/TB710FU-OOS7-AllInOne](https://github.com/NandaNg314/TB710FU-OOS7-AllInOne)（公开仓库目前只有发布说明与更新信息，无源码）
+- 依赖的原模块：`TB710FU OriginOS7 AllInOne v3.0.4`，包名 `com.tb710.aiofix`，其中的「强制横屏」选 App 功能与设置键 `tb710_force_landscape_pkgs` 均为原作者实现
+- 本插件是独立的 LSPosed 插件（包名 `dev.tb710.runtime.rotation`），不是原作者 AIO 的源码，也没有修改/重签原作者 APK；原 AIO 继续负责选 App 与全屏处理，本插件只补运行时横竖切换
+- 感谢原作者为 TB710FU OriginOS 7 移植与适配所做的工作。如原作者后续开源或愿意合并，本插件的 hook 思路可直接并入 AIO
+
 ## 相关文档
 
 - `README-SOURCE.md` — 源码说明与集成要点
